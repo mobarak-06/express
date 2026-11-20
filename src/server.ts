@@ -49,8 +49,9 @@ app.get("/", (req: Request, res: Response) => {
   });
 });
 
+// create data
 app.post("/api/v1/users", async (req: Request, res: Response) => {
-try {
+  try {
     const { name, email, password, age } = req.body;
     const result = await pool.query(
       `
@@ -60,20 +61,156 @@ try {
       [name, email, password, age],
     );
 
-    console.log("result1", result);
+    // console.log("result1", result);
 
     res.status(200).json({
       success: true,
       message: "Users Created!!",
       data: result.rows[0],
     });
-} catch (error: any) {
-  res.status(500).json({
-    success: false,
-    message: error.message,
-    error: error
-  });
-}
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+      error: error,
+    });
+  }
+});
+
+// all data
+app.get("/api/v1/users", async (req: Request, res: Response) => {
+  try {
+    const result = await pool.query(`
+      SELECT * FROM users
+      `);
+
+    if (result.rowCount === 0) {
+      res.status(404).json({
+        success: false,
+        message: "User Not Found",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "Users retrieved successfully!!",
+      data: result.rows,
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+      error: error,
+    });
+  }
+});
+
+// get single data
+
+app.get("/api/v1/users/:id", async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const result = await pool.query(
+      `
+      SELECT * FROM users
+      WHERE id = $1
+      `,
+      [id],
+    );
+
+    if (result.rowCount === 0) {
+      res.status(404).json({
+        success: false,
+        message: "User Not Found",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "User retrieved successfully!!",
+      data: result.rows[0],
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+      error: error,
+    });
+  }
+});
+
+// update user
+
+app.put("/api/v1/users/:id", async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const { name, password, age, is_Active } = req.body;
+    const result = await pool.query(
+      `
+    UPDATE users
+    SET 
+    name = COALESCE($1, name),
+    password = COALESCE($2, password),
+    age = COALESCE($3, age),
+    is_Active = COALESCE($4, is_Active),
+    updated_at = NOW()
+    WHERE
+    id = $5
+     RETURNING *
+    `,
+      [name ?? null, password ?? null, age ?? null, is_Active ?? null, id],
+    );
+
+    if (result.rowCount === 0) {
+      res.status(404).json({
+        success: false,
+        message: "User Not Found",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "User updated successfully!!",
+      data: result.rows[0],
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+      error: error,
+    });
+  }
+});
+
+app.delete("/api/v1/users/:id", async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const result = await pool.query(
+      `
+      DELETE FROM users
+      WHERE id = $1
+    `,
+      [id],
+    );
+
+    if (result.rowCount === 0) {
+      res.status(404).json({
+        success: false,
+        message: "User Not Found",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "User Deleted Successfully!!",
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+      error: error,
+    });
+  }
 });
 
 app.listen(port, () => {
