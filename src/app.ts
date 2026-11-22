@@ -5,6 +5,7 @@ import express, {
 } from "express";
 import { pool } from "./db";
 import { userRouter } from "./modules/users/user.route";
+import { profileRouter } from "./modules/profile/profile.route";
 
 const app: Application = express();
 
@@ -13,6 +14,8 @@ app.use(express.json());
 app.use(express.text());
 app.use(express.urlencoded({ extended: true }));
 
+app.use("/api/v1/users", userRouter);
+app.use("/api/v1/profiles", profileRouter)
 
 
 app.get("/", (req: Request, res: Response) => {
@@ -23,46 +26,4 @@ app.get("/", (req: Request, res: Response) => {
   });
 });
 
-app.use("/api/v1/users", userRouter);
-
-
-// get single data
-
-
-
-// update user
-
-
-
-app.delete("/api/v1/users/:id", async (req: Request, res: Response) => {
-  try {
-    const { id } = req.params;
-    const result = await pool.query(
-      `
-      DELETE FROM users
-      WHERE id = $1
-    `,
-      [id],
-    );
-
-    if (result.rowCount === 0) {
-      res.status(404).json({
-        success: false,
-        message: "User Not Found",
-      });
-    }
-
-    res.status(200).json({
-      success: true,
-      message: "User Deleted Successfully!!",
-    });
-  } catch (error: any) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-      error: error,
-    });
-  }
-});
-
-export default app
+export default app;

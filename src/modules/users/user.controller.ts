@@ -44,13 +44,11 @@ const getAllUser = async (req: Request, res: Response) => {
   }
 };
 
-
 const getSingleUser = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
 
-
-    const result = await userService.getSingleUserFromDB(id as string)
+    const result = await userService.getSingleUserFromDB(id as string);
 
     if (result.rowCount === 0) {
       res.status(404).json({
@@ -75,12 +73,12 @@ const getSingleUser = async (req: Request, res: Response) => {
 
 const updateUser = async (req: Request, res: Response) => {
   try {
-      const { id } = req.params;
+    const { id } = req.params;
 
-      const result = await userService.updateUserIntoDB(req.body, id as string)
+    const result = await userService.updateUserIntoDB(req.body, id as string);
 
     if (result.rowCount === 0) {
-      res.status(404).json({
+      return res.status(404).json({
         success: false,
         message: "User Not Found",
       });
@@ -100,9 +98,34 @@ const updateUser = async (req: Request, res: Response) => {
   }
 };
 
+const deleteUser = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const result = await userService.deleteUserFromDB(id as string)
+    if (result.rowCount === 0) {
+     return res.status(404).json({
+        success: false,
+        message: "User Not Found",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "User Deleted Successfully!!",
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+      error: error,
+    });
+  }
+};
+
 export const userController = {
   createUser,
   getAllUser,
   getSingleUser,
   updateUser,
+  deleteUser,
 };
