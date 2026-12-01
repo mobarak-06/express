@@ -54,7 +54,8 @@ const getSingleUser = async (req: Request, res: Response) => {
       res.status(404).json({
         success: false,
         message: "User Not Found",
-      });
+      }); 
+      return;
     }
 
     res.status(200).json({
@@ -101,9 +102,9 @@ const updateUser = async (req: Request, res: Response) => {
 const deleteUser = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
-    const result = await userService.deleteUserFromDB(id as string)
+    const result = await userService.deleteUserFromDB(id as string);
     if (result.rowCount === 0) {
-     return res.status(404).json({
+      return res.status(404).json({
         success: false,
         message: "User Not Found",
       });

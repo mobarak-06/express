@@ -1,0 +1,82 @@
+Method: GET | URL: / | Time: 1796015224541
+Method: GET | URL: / | Time: 1796015432720
+
+Method: GET | URL: /api/v1/profile | Time: 1796015494640
+
+Method: GET | URL: /api/v1 | Time: 1796015562702
+
+Method: GET | URL: /api/v1/users | Time: 1796015943570
+
+Method: GET | URL: /api/v1/users | Time: 1796015954276
+
+Method: GET | URL: /api/v1/users | Time: 1796016127918
+
+Method: GET | URL: /api/v1/profiles | Time: 1796016136763
+
+Method: GET | URL: /api/v1/profiles/3 | Time: 1796016234993
+
+Method: GET | URL: /api/v1/users/3 | Time: 1796016248294
+
+Method: GET | URL: /api/v1/users/3 | Time: 1796016329856
+
+Method: GET | URL: /api/v1/users/8 | Time: 1796016339165
+
+Method: GET | URL: /api/v1/users/9 | Time: 1796016683285
+
+Method: GET | URL: /api/v1/users/9 | Time: 1796017429320
+
+Method: GET | URL: /api/v1/users | Time: 1796017435125
+
+Method: POST | URL: /api/v1/auth/login | Time: 1796023155685
+
+Method: GET | URL: /api/v1/users | Time: 1796023202876
+
+Method: GET | URL: /api/v1/users | Time: 1796023262180
+
+Method: GET | URL: /api/v1/users | Time: 1796023267324
+
+Method: GET | URL: /api/v1/users | Time: 1796023313148
+
+Method: GET | URL: /api/v1/users | Time: 1796023327035
+
+Method: GET | URL: /api/v1/users | Time: 1796023347032
+
+Method: GET | URL: /api/v1/users | Time: 1796023497926
+
+Method: GET | URL: /api/v1/users | Time: 1796023542155
+
+Method: GET | URL: /api/v1/users | Time: 1796023616224
+
+Method: GET | URL: /api/v1/users | Time: 1796023621984
+
+Method: GET | URL: /api/v1/users | Time: 1796023891117
+
+Method: GET | URL: /api/v1/users | Time: 1796023895506
+
+Method: GET | URL: /api/v1/users | Time: 1796023934299
+
+Method: GET | URL: /api/v1/users | Time: 1796099780723
+
+Method: GET | URL: /api/v1/users | Time: 1796100048178
+
+Method: GET | URL: /api/v1/users | Time: 1796100495765
+
+Method: GET | URL: /api/v1/users | Time: 1796100541448
+
+Method: GET | URL: /api/v1/users | Time: 1796100884721
+
+Method: GET | URL: /api/v1/users | Time: 1796100928322
+
+Method: GET | URL: /api/v1/users | Time: 1796100938222
+
+Method: GET | URL: /api/v1/users | Time: 1796101006957
+
+Method: GET | URL: /api/v1/users | Time: 1796101079561
+
+Method: GET | URL: /api/v1/users | Time: 1796101116309
+
+Method: GET | URL: /api/v1/users | Time: 1796101500131
+
+Method: GET | URL: /api/v1/users | Time: 1796102190600
+
+Method: GET | URL: /api/v1/users | Time: 1796102236822
